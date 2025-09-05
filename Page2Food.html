@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Isabella Ballesteros</title>
+
+   <style>
+      body {
+         background: linear-gradient(135deg, #90EE90 0%, #98FB98 50%, #32CD32 100%);
+         margin: 0;
+         padding: 0;
+         min-height: 100vh;
+         position: relative;
+         overflow-x: hidden;
+      }
+      
+      h1 {
+         color: rgb(0, 20, 100);
+         font-family: Verdana, Geneva, Tahoma, sans-serif;
+         text-align: center;
+         position: relative;
+         z-index: 10;
+      }
+      
+      p {
+         font-size: x-large;
+         text-align: center;
+         position: relative;
+         z-index: 10;
+         max-width: 800px;
+         margin: 0 auto;
+         padding: 0 20px;
+      }
+      
+      h2 {
+         font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+         text-align: center;
+         position: relative;
+         z-index: 10;
+         font-size: xx-large;
+      }
+
+      /* Background Salad Elements */
+      .background-vegetable {
+          position: fixed;
+          z-index: 0;
+          opacity: 0.4;
+          animation: float 6s ease-in-out infinite;
+          pointer-events: none;
+      }
+
+      @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(5deg); }
+      }
+
+      /* Lettuce Leaf */
+      .lettuce-leaf {
+          width: 40px;
+          height: 30px;
+          background: #90EE90;
+          border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      }
+
+      .lettuce-leaf::before {
+          content: '';
+          position: absolute;
+          top: -8px;
+          left: 5px;
+          width: 30px;
+          height: 20px;
+          background: #98FB98;
+          border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      }
+
+      .lettuce-leaf::after {
+          content: '';
+          position: absolute;
+          top: -5px;
+          right: 5px;
+          width: 25px;
+          height: 15px;
+          background: #90EE90;
+          border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      }
+
+      /* Tomato */
+      .tomato {
+          width: 25px;
+          height: 25px;
+          background: #FF6347;
+          border-radius: 50%;
+      }
+
+      .tomato::before {
+          content: '';
+          position: absolute;
+          top: -3px;
+          left: 8px;
+          width: 8px;
+          height: 4px;
+          background: #32CD32;
+          border-radius: 2px;
+      }
+
+      /* Cucumber */
+      .cucumber {
+          width: 35px;
+          height: 15px;
+          background: #32CD32;
+          border-radius: 15px;
+      }
+
+      .cucumber::before {
+          content: '';
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 31px;
+          height: 11px;
+          background: #90EE90;
+          border-radius: 11px;
+      }
+
+      /* Carrot */
+      .carrot {
+          width: 20px;
+          height: 35px;
+          background: #FF8C00;
+          border-radius: 10px;
+          transform: rotate(15deg);
+      }
+
+      .carrot::before {
+          content: '';
+          position: absolute;
+          top: -5px;
+          left: 5px;
+          width: 8px;
+          height: 8px;
+          background: #32CD32;
+          border-radius: 4px;
+      }
+
+      /* Broccoli */
+      .broccoli {
+          width: 25px;
+          height: 30px;
+          background: #228B22;
+          border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      }
+
+      .broccoli::before {
+          content: '';
+          position: absolute;
+          top: -3px;
+          left: 3px;
+          width: 19px;
+          height: 15px;
+          background: #32CD32;
+          border-radius: 50%;
+      }
+
+      .broccoli::after {
+          content: '';
+          position: absolute;
+          top: -2px;
+          right: 3px;
+          width: 12px;
+          height: 12px;
+          background: #32CD32;
+          border-radius: 50%;
+      }
+
+      /* Bell Pepper */
+      .bell-pepper {
+          width: 30px;
+          height: 25px;
+          background: #FF4500;
+          border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      }
+
+      .bell-pepper::before {
+          content: '';
+          position: absolute;
+          top: -3px;
+          left: 8px;
+          width: 12px;
+          height: 6px;
+          background: #32CD32;
+          border-radius: 3px;
+      }
+
+      /* Radish */
+      .radish {
+          width: 20px;
+          height: 25px;
+          background: #FFB6C1;
+          border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      }
+
+      .radish::before {
+          content: '';
+          position: absolute;
+          top: -3px;
+          left: 5px;
+          width: 8px;
+          height: 6px;
+          background: #32CD32;
+          border-radius: 3px;
+      }
+
+      /* Position vegetable elements */
+      .veg-1 { top: 10%; left: 5%; animation-delay: 0s; }
+      .veg-2 { top: 20%; right: 10%; animation-delay: 1s; }
+      .veg-3 { top: 30%; left: 15%; animation-delay: 2s; }
+      .veg-4 { top: 40%; right: 20%; animation-delay: 3s; }
+      .veg-5 { top: 50%; left: 8%; animation-delay: 4s; }
+      .veg-6 { top: 60%; right: 15%; animation-delay: 5s; }
+      .veg-7 { top: 70%; left: 12%; animation-delay: 1.5s; }
+      .veg-8 { top: 80%; right: 8%; animation-delay: 2.5s; }
+      .veg-9 { top: 15%; left: 25%; animation-delay: 3.5s; }
+      .veg-10 { top: 25%; right: 25%; animation-delay: 4.5s; }
+      .veg-11 { top: 35%; left: 30%; animation-delay: 0.5s; }
+      .veg-12 { top: 45%; right: 30%; animation-delay: 1.5s; }
+      .veg-13 { top: 55%; left: 35%; animation-delay: 2.5s; }
+      .veg-14 { top: 65%; right: 35%; animation-delay: 3.5s; }
+      .veg-15 { top: 75%; left: 40%; animation-delay: 4.5s; }
+
+      /* Styled GIF */
+      .gif-styled {
+         border-radius: 12px;
+         border: 4px solid #000;
+      }
+   </style>
+
+   <body>
+    <!-- Background Vegetable Elements -->
+    <div class="background-vegetable veg-1 lettuce-leaf"></div>
+    <div class="background-vegetable veg-2 tomato"></div>
+    <div class="background-vegetable veg-3 cucumber"></div>
+    <div class="background-vegetable veg-4 carrot"></div>
+    <div class="background-vegetable veg-5 broccoli"></div>
+    <div class="background-vegetable veg-6 bell-pepper"></div>
+    <div class="background-vegetable veg-7 radish"></div>
+    <div class="background-vegetable veg-8 lettuce-leaf"></div>
+    <div class="background-vegetable veg-9 tomato"></div>
+    <div class="background-vegetable veg-10 cucumber"></div>
+    <div class="background-vegetable veg-11 carrot"></div>
+    <div class="background-vegetable veg-12 broccoli"></div>
+    <div class="background-vegetable veg-13 bell-pepper"></div>
+    <div class="background-vegetable veg-14 radish"></div>
+    <div class="background-vegetable veg-15 lettuce-leaf"></div>
+
+    <h1> "Garden salad without the croutons please."</h1>
+   <p> Your food arrives in a few short moments. Your health nut friend adores your choice of food, the other could care less. The friend that ordered the mac and cheese got a large, steaming, cheesy bowl with a plate of fresh fries. You look down at your plate, which is already empty because it was a small salad. You're still hungry. You watch your friend eat and you feel deep regret. You want to order more but that salad was already 20 dollars. You feel hungry and sad the rest of the night.</p>
+  <h2>You failed!</h2>
+  
+  <p>
+  <img class="gif-styled" src="https://i.postimg.cc/m2Wg1fBR/08cfa3724610102c32808707cfa4d6ea.gif">
+  </p>
+<h2>
+   <a href="Page1Food.html">Try again.</a>
+</h2>
+    </head>
+    </body>
+    </html>

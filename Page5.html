@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Isabella Ballesteros</title>
+
+   <style>
+      h1 {
+         color:rgb(0, 20, 100);
+         font-family: Verdana, Geneva, Tahoma, sans-serif; 
+         text-align: center;
+         font-size: 60px;
+        
+      }
+      p {
+         font-size: x-large;
+         text-align: center;
+         max-width: 800px;
+         margin: 0 auto;
+         padding: 0 20px;
+      }
+      h2{
+         font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+         text-align: center;
+         font-size:xx-large;
+        }
+         /* Background Food Elements */
+         .background-food {
+             position: fixed;
+             z-index: 0;
+             opacity: 0.3;
+             animation: float 6s ease-in-out infinite;
+             pointer-events: none;
+         }
+
+         @keyframes float {
+             0%, 100% { transform: translateY(0px) rotate(0deg); }
+             50% { transform: translateY(-20px) rotate(5deg); }
+         }
+
+         /* Pizza Slice */
+         .pizza-slice {
+             width: 40px;
+             height: 40px;
+             background: #FFD700;
+             border-radius: 0 0 40px 0;
+             transform: rotate(-45deg);
+         }
+
+         .pizza-slice::before {
+             content: '';
+             position: absolute;
+             top: 8px;
+             left: 8px;
+             width: 6px;
+             height: 6px;
+             background: #FF6347;
+             border-radius: 50%;
+         }
+
+         .pizza-slice::after {
+             content: '';
+             position: absolute;
+             top: 15px;
+             left: 15px;
+             width: 4px;
+             height: 4px;
+             background: #32CD32;
+             border-radius: 50%;
+         }
+
+         /* Apple */
+         .apple {
+             width: 30px;
+             height: 35px;
+             background: #FF4500;
+             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+         }
+
+         .apple::before {
+             content: '';
+             position: absolute;
+             top: -5px;
+             left: 12px;
+             width: 3px;
+             height: 8px;
+             background: #8B4513;
+             border-radius: 2px;
+         }
+
+         /* Banana */
+         .banana {
+             width: 25px;
+             height: 60px;
+             background: #FFD700;
+             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+             transform: rotate(15deg);
+         }
+
+         .banana::before {
+             content: '';
+             position: absolute;
+             top: -3px;
+             left: 8px;
+             width: 2px;
+             height: 6px;
+             background: #8B4513;
+             border-radius: 1px;
+         }
+
+         /* Orange */
+         .orange {
+             width: 35px;
+             height: 35px;
+             background: #FF8C00;
+             border-radius: 50%;
+         }
+
+         .orange::before {
+             content: '';
+             position: absolute;
+             top: 5px;
+             left: 5px;
+             width: 25px;
+             height: 25px;
+             background: radial-gradient(circle, #FFA500 30%, transparent 30%);
+             border-radius: 50%;
+         }
+
+         /* Grapes */
+         .grapes {
+             width: 20px;
+             height: 40px;
+             background: #8B008B;
+             border-radius: 50%;
+         }
+
+         .grapes::before {
+             content: '';
+             position: absolute;
+             top: -8px;
+             left: 3px;
+             width: 14px;
+             height: 14px;
+             background: #8B008B;
+             border-radius: 50%;
+         }
+
+         .grapes::after {
+             content: '';
+             position: absolute;
+             top: -12px;
+             left: 7px;
+             width: 6px;
+             height: 6px;
+             background: #8B008B;
+             border-radius: 50%;
+         }
+
+         /* Strawberry */
+         .strawberry {
+             width: 25px;
+             height: 30px;
+             background: #FF1493;
+             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+         }
+
+         .strawberry::before {
+             content: '';
+             position: absolute;
+             top: -5px;
+             left: 0;
+             width: 25px;
+             height: 8px;
+             background: #32CD32;
+             border-radius: 50%;
+         }
+
+         /* Carrot */
+         .carrot-bg {
+             width: 20px;
+             height: 40px;
+             background: #FF8C00;
+             border-radius: 10px;
+             transform: rotate(25deg);
+         }
+
+         .carrot-bg::before {
+             content: '';
+             position: absolute;
+             top: -8px;
+             left: 5px;
+             width: 10px;
+             height: 12px;
+             background: #32CD32;
+             border-radius: 5px;
+         }
+
+         /* Broccoli */
+         .broccoli {
+             width: 30px;
+             height: 35px;
+             background: #228B22;
+             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+         }
+
+         .broccoli::before {
+             content: '';
+             position: absolute;
+             top: -5px;
+             left: 5px;
+             width: 20px;
+             height: 20px;
+             background: #32CD32;
+             border-radius: 50%;
+         }
+
+         .broccoli::after {
+             content: '';
+             position: absolute;
+             top: -3px;
+             right: 5px;
+             width: 15px;
+             height: 15px;
+             background: #32CD32;
+             border-radius: 50%;
+         }
+
+         /* Corn */
+         .corn {
+             width: 25px;
+             height: 50px;
+             background: #FFD700;
+             border-radius: 5px;
+         }
+
+         .corn::before {
+             content: '';
+             position: absolute;
+             top: -8px;
+             left: 0;
+             width: 25px;
+             height: 12px;
+             background: #32CD32;
+             border-radius: 5px;
+         }
+
+         /* Position food elements */
+         .food-1 { top: 10%; left: 5%; animation-delay: 0s; }
+         .food-2 { top: 20%; right: 10%; animation-delay: 1s; }
+         .food-3 { top: 30%; left: 15%; animation-delay: 2s; }
+         .food-4 { top: 40%; right: 20%; animation-delay: 3s; }
+         .food-5 { top: 50%; left: 8%; animation-delay: 4s; }
+         .food-6 { top: 60%; right: 15%; animation-delay: 5s; }
+         .food-7 { top: 70%; left: 12%; animation-delay: 1.5s; }
+         .food-8 { top: 80%; right: 8%; animation-delay: 2.5s; }
+         .food-9 { top: 15%; left: 25%; animation-delay: 3.5s; }
+         .food-10 { top: 25%; right: 25%; animation-delay: 4.5s; }
+         .food-11 { top: 35%; left: 30%; animation-delay: 0.5s; }
+         .food-12 { top: 45%; right: 30%; animation-delay: 1.5s; }
+         .food-13 { top: 55%; left: 35%; animation-delay: 2.5s; }
+         .food-14 { top: 65%; right: 35%; animation-delay: 3.5s; }
+         .food-15 { top: 75%; left: 40%; animation-delay: 4.5s; }
+
+        /* Food Images Container */
+        .food-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            gap: 60px;
+        }
+
+        .food-item {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        /* Centered large GIF */
+        .result-gif {
+            display: block;
+            margin: 30px auto;
+            width: 420px;
+            max-width: 90vw;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+        }
+   </style>
+
+   <body>
+      <div class="background-food food-1 pizza-slice"></div>
+      <div class="background-food food-2 apple"></div>
+      <div class="background-food food-3 banana"></div>
+      <div class="background-food food-4 orange"></div>
+      <div class="background-food food-5 grapes"></div>
+      <div class="background-food food-6 strawberry"></div>
+      <div class="background-food food-7 carrot-bg"></div>
+      <div class="background-food food-8 broccoli"></div>
+      <div class="background-food food-9 corn"></div>
+      <div class="background-food food-10 pizza-slice"></div>
+      <div class="background-food food-11 apple"></div>
+      <div class="background-food food-12 banana"></div>
+      <div class="background-food food-13 orange"></div>
+      <div class="background-food food-14 grapes"></div>
+      <div class="background-food food-15 strawberry"></div>
+
+   <h1> Treat Yourself!</h1>
+   <p> You chose what you really wanted to order and you had a great night! You feel satisfied about your choice.</p>
+   <h2>You Passed!</h2>
+   <img class="result-gif" src="https://i.postimg.cc/tJfr3p7p/a11ac229f88d749da1440d29557f3b8c.gif">
+   <p>
+   <a href="Foodchoice.html">Back to home.</a>
+   </p>
+ 
+    </head>
+    </body>
+    </html>

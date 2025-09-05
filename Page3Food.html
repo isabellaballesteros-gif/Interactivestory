@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Isabella Ballesteros</title>
+
+   <style>
+      body {
+         background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF6347 100%);
+         margin: 0;
+         padding: 0;
+         min-height: 100vh;
+         position: relative;
+         overflow-x: hidden;
+      }
+      
+      h1 {
+         color: rgb(0, 20, 100);
+         font-family: Verdana, Geneva, Tahoma, sans-serif; 
+         text-align: center;
+         position: relative;
+         z-index: 10;
+      }
+      
+      p {
+         font-size: x-large;
+         text-align: center;
+         position: relative;
+         z-index: 10;
+         max-width: 800px;
+         margin: 0 auto;
+         padding: 0 20px;
+      }
+      
+      h2 {
+         font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+         text-align: center;
+         position: relative;
+         z-index: 10;
+         font-size: xx-large;
+      }
+
+      /* Background Burger Elements */
+      .background-food {
+          position: fixed;
+          z-index: 0;
+          opacity: 0.4;
+          animation: float 6s ease-in-out infinite;
+          pointer-events: none;
+      }
+
+      @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(5deg); }
+      }
+
+      /* Burger Bun */
+      .burger-bun {
+          width: 50px;
+          height: 25px;
+          background: #F4A460;
+          border-radius: 25px 25px 0 0;
+          border: 2px solid #D2B48C;
+      }
+
+      .burger-bun::before {
+          content: '';
+          position: absolute;
+          top: 5px;
+          left: 5px;
+          width: 40px;
+          height: 15px;
+          background: #DEB887;
+          border-radius: 20px 20px 0 0;
+      }
+
+      /* Burger Patty */
+      .burger-patty {
+          width: 45px;
+          height: 20px;
+          background: #8B4513;
+          border-radius: 10px;
+          border: 2px solid #654321;
+      }
+
+      .burger-patty::before {
+          content: '';
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 41px;
+          height: 16px;
+          background: #A0522D;
+          border-radius: 8px;
+      }
+
+      /* Cheese Slice */
+      .cheese-slice {
+          width: 40px;
+          height: 15px;
+          background: #FFD700;
+          border-radius: 8px;
+      }
+
+      .cheese-slice::before {
+          content: '';
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 36px;
+          height: 11px;
+          background: #FFFF00;
+          border-radius: 6px;
+      }
+
+      /* French Fry */
+      .french-fry {
+          width: 8px;
+          height: 35px;
+          background: #FFD700;
+          border-radius: 4px;
+      }
+
+      .french-fry::before {
+          content: '';
+          position: absolute;
+          top: 2px;
+          left: 1px;
+          width: 6px;
+          height: 31px;
+          background: #FFFF00;
+          border-radius: 3px;
+      }
+
+      /* Ketchup Packet */
+      .ketchup-packet {
+          width: 20px;
+          height: 30px;
+          background: #DC143C;
+          border-radius: 3px;
+      }
+
+      .ketchup-packet::before {
+          content: '';
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 16px;
+          height: 26px;
+          background: #FF0000;
+          border-radius: 2px;
+      }
+
+      /* Mustard Packet */
+      .mustard-packet {
+          width: 20px;
+          height: 30px;
+          background: #FFD700;
+          border-radius: 3px;
+      }
+
+      .mustard-packet::before {
+          content: '';
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 16px;
+          height: 26px;
+          background: #FFFF00;
+          border-radius: 2px;
+      }
+
+      /* Onion Ring */
+      .onion-ring {
+          width: 35px;
+          height: 35px;
+          background: transparent;
+          border: 4px solid #F5F5DC;
+          border-radius: 50%;
+      }
+
+      .onion-ring::before {
+          content: '';
+          position: absolute;
+          top: 8px;
+          left: 8px;
+          width: 19px;
+          height: 19px;
+          background: transparent;
+          border: 2px solid #F5F5DC;
+          border-radius: 50%;
+      }
+
+      /* Pickle Slice */
+      .pickle-slice {
+          width: 30px;
+          height: 8px;
+          background: #32CD32;
+          border-radius: 4px;
+      }
+
+      .pickle-slice::before {
+          content: '';
+          position: absolute;
+          top: 1px;
+          left: 1px;
+          width: 28px;
+          height: 6px;
+          background: #90EE90;
+          border-radius: 3px;
+      }
+
+      /* Position food elements */
+      .food-1 { top: 10%; left: 5%; animation-delay: 0s; }
+      .food-2 { top: 20%; right: 10%; animation-delay: 1s; }
+      .food-3 { top: 30%; left: 15%; animation-delay: 2s; }
+      .food-4 { top: 40%; right: 20%; animation-delay: 3s; }
+      .food-5 { top: 50%; left: 8%; animation-delay: 4s; }
+      .food-6 { top: 60%; right: 15%; animation-delay: 5s; }
+      .food-7 { top: 70%; left: 12%; animation-delay: 1.5s; }
+      .food-8 { top: 80%; right: 8%; animation-delay: 2.5s; }
+      .food-9 { top: 15%; left: 25%; animation-delay: 3.5s; }
+      .food-10 { top: 25%; right: 25%; animation-delay: 4.5s; }
+      .food-11 { top: 35%; left: 30%; animation-delay: 0.5s; }
+      .food-12 { top: 45%; right: 30%; animation-delay: 1.5s; }
+      .food-13 { top: 55%; left: 35%; animation-delay: 2.5s; }
+      .food-14 { top: 65%; right: 35%; animation-delay: 3.5s; }
+      .food-15 { top: 75%; left: 40%; animation-delay: 4.5s; }
+
+      /* Styled GIF */
+      .gif-styled {
+          border-radius: 12px;
+          border: 4px solid #000;
+      }
+   </style>
+
+   <body>
+    <!-- Background Burger and Fries Elements -->
+    <div class="background-food food-1 burger-bun"></div>
+    <div class="background-food food-2 burger-patty"></div>
+    <div class="background-food food-3 cheese-slice"></div>
+    <div class="background-food food-4 french-fry"></div>
+    <div class="background-food food-5 ketchup-packet"></div>
+    <div class="background-food food-6 mustard-packet"></div>
+    <div class="background-food food-7 onion-ring"></div>
+    <div class="background-food food-8 pickle-slice"></div>
+    <div class="background-food food-9 burger-bun"></div>
+    <div class="background-food food-10 french-fry"></div>
+    <div class="background-food food-11 cheese-slice"></div>
+    <div class="background-food food-12 burger-patty"></div>
+    <div class="background-food food-13 ketchup-packet"></div>
+    <div class="background-food food-14 onion-ring"></div>
+    <div class="background-food food-15 french-fry"></div>
+
+    <h1> "A cheeseburger with extra cheese and garlic fries please."</h1>
+   <p> Your food arrives in a few short moments. The friend that ordered the quinoa with salmon scans your plate and laughs, "You're gonna eat all of that?" You feel a wave of shame but finish your meal out of hunger and sadness. At the end of the night you feel bad about yourself and regret ordering an unhealthy meal.</p>
+  <h2>You failed!</h2>
+  <p>
+   <img class="gif-styled" src="https://i.postimg.cc/m2Wg1fBR/08cfa3724610102c32808707cfa4d6ea.gif">
+  </p>
+  <h2>
+   <a href="Page1Food.html">Try again.</a>
+</h2>
+
+    </head>
+    </body>
+    </html>

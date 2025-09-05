@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Isabella Ballesteros</title>
+
+       <style>
+       body {
+          background: linear-gradient(135deg, #FFE4B5 0%, #F0E68C 50%, #DDA0DD 100%);
+          margin: 0;
+          padding: 0;
+          min-height: 100vh;
+          position: relative;
+          overflow-x: hidden;
+       }
+
+       h1 {
+          color:rgb(0, 20, 100);
+          font-family: Verdana, Geneva, Tahoma, sans-serif; 
+          text-align: center;
+          position: relative;
+          z-index: 10;
+       }
+       p {
+          font-size: x-large;
+          text-align: center;
+          position: relative;
+          z-index: 10;
+          max-width: 800px;
+          margin: 0 auto;
+          padding: 0 20px;
+       }
+       h2{
+          font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+          text-align: center;
+          position: relative;
+          z-index: 10;
+          font-size: xx-large;
+         }
+
+         /* Background Food Elements */
+         .background-food {
+             position: fixed;
+             z-index: 0;
+             opacity: 0.3;
+             animation: float 6s ease-in-out infinite;
+             pointer-events: none;
+         }
+
+         @keyframes float {
+             0%, 100% { transform: translateY(0px) rotate(0deg); }
+             50% { transform: translateY(-20px) rotate(5deg); }
+         }
+
+         /* Pizza Slice */
+         .pizza-slice {
+             width: 40px;
+             height: 40px;
+             background: #FFD700;
+             border-radius: 0 0 40px 0;
+             transform: rotate(-45deg);
+         }
+
+         .pizza-slice::before {
+             content: '';
+             position: absolute;
+             top: 8px;
+             left: 8px;
+             width: 6px;
+             height: 6px;
+             background: #FF6347;
+             border-radius: 50%;
+         }
+
+         .pizza-slice::after {
+             content: '';
+             position: absolute;
+             top: 15px;
+             left: 15px;
+             width: 4px;
+             height: 4px;
+             background: #32CD32;
+             border-radius: 50%;
+         }
+
+         /* Apple */
+         .apple {
+             width: 30px;
+             height: 35px;
+             background: #FF4500;
+             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+         }
+
+         .apple::before {
+             content: '';
+             position: absolute;
+             top: -5px;
+             left: 12px;
+             width: 3px;
+             height: 8px;
+             background: #8B4513;
+             border-radius: 2px;
+         }
+
+         /* Banana */
+         .banana {
+             width: 25px;
+             height: 60px;
+             background: #FFD700;
+             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+             transform: rotate(15deg);
+         }
+
+         .banana::before {
+             content: '';
+             position: absolute;
+             top: -3px;
+             left: 8px;
+             width: 2px;
+             height: 6px;
+             background: #8B4513;
+             border-radius: 1px;
+         }
+
+         /* Orange */
+         .orange {
+             width: 35px;
+             height: 35px;
+             background: #FF8C00;
+             border-radius: 50%;
+         }
+
+         .orange::before {
+             content: '';
+             position: absolute;
+             top: 5px;
+             left: 5px;
+             width: 25px;
+             height: 25px;
+             background: radial-gradient(circle, #FFA500 30%, transparent 30%);
+             border-radius: 50%;
+         }
+
+         /* Grapes */
+         .grapes {
+             width: 20px;
+             height: 40px;
+             background: #8B008B;
+             border-radius: 50%;
+         }
+
+         .grapes::before {
+             content: '';
+             position: absolute;
+             top: -8px;
+             left: 3px;
+             width: 14px;
+             height: 14px;
+             background: #8B008B;
+             border-radius: 50%;
+         }
+
+         .grapes::after {
+             content: '';
+             position: absolute;
+             top: -12px;
+             left: 7px;
+             width: 6px;
+             height: 6px;
+             background: #8B008B;
+             border-radius: 50%;
+         }
+
+         /* Strawberry */
+         .strawberry {
+             width: 25px;
+             height: 30px;
+             background: #FF1493;
+             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+         }
+
+         .strawberry::before {
+             content: '';
+             position: absolute;
+             top: -5px;
+             left: 0;
+             width: 25px;
+             height: 8px;
+             background: #32CD32;
+             border-radius: 50%;
+         }
+
+         /* Carrot */
+         .carrot-bg {
+             width: 20px;
+             height: 40px;
+             background: #FF8C00;
+             border-radius: 10px;
+             transform: rotate(25deg);
+         }
+
+         .carrot-bg::before {
+             content: '';
+             position: absolute;
+             top: -8px;
+             left: 5px;
+             width: 10px;
+             height: 12px;
+             background: #32CD32;
+             border-radius: 5px;
+         }
+
+         /* Broccoli */
+         .broccoli {
+             width: 30px;
+             height: 35px;
+             background: #228B22;
+             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+         }
+
+         .broccoli::before {
+             content: '';
+             position: absolute;
+             top: -5px;
+             left: 5px;
+             width: 20px;
+             height: 20px;
+             background: #32CD32;
+             border-radius: 50%;
+         }
+
+         .broccoli::after {
+             content: '';
+             position: absolute;
+             top: -3px;
+             right: 5px;
+             width: 15px;
+             height: 15px;
+             background: #32CD32;
+             border-radius: 50%;
+         }
+
+         /* Corn */
+         .corn {
+             width: 25px;
+             height: 50px;
+             background: #FFD700;
+             border-radius: 5px;
+         }
+
+         .corn::before {
+             content: '';
+             position: absolute;
+             top: -8px;
+             left: 0;
+             width: 25px;
+             height: 12px;
+             background: #32CD32;
+             border-radius: 5px;
+         }
+
+         /* Position food elements */
+         .food-1 { top: 10%; left: 5%; animation-delay: 0s; }
+         .food-2 { top: 20%; right: 10%; animation-delay: 1s; }
+         .food-3 { top: 30%; left: 15%; animation-delay: 2s; }
+         .food-4 { top: 40%; right: 20%; animation-delay: 3s; }
+         .food-5 { top: 50%; left: 8%; animation-delay: 4s; }
+         .food-6 { top: 60%; right: 15%; animation-delay: 5s; }
+         .food-7 { top: 70%; left: 12%; animation-delay: 1.5s; }
+         .food-8 { top: 80%; right: 8%; animation-delay: 2.5s; }
+         .food-9 { top: 15%; left: 25%; animation-delay: 3.5s; }
+         .food-10 { top: 25%; right: 25%; animation-delay: 4.5s; }
+         .food-11 { top: 35%; left: 30%; animation-delay: 0.5s; }
+         .food-12 { top: 45%; right: 30%; animation-delay: 1.5s; }
+         .food-13 { top: 55%; left: 35%; animation-delay: 2.5s; }
+         .food-14 { top: 65%; right: 35%; animation-delay: 3.5s; }
+         .food-15 { top: 75%; left: 40%; animation-delay: 4.5s; }
+
+        /* Food Images Container */
+        .food-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            gap: 60px;
+        }
+
+        .food-item {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            z-index: 5;
+        }
+
+        /* Garden Salad */
+        .salad {
+            background: linear-gradient(to bottom, #228B22 0%, #32CD32 100%);
+            border: 3px solid #006400;
+        }
+
+        .salad-bowl {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 90px;
+            background: #F5F5DC;
+            border: 3px solid #D2B48C;
+            border-radius: 0 0 90px 90px;
+        }
+
+        .lettuce {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 240px;
+            height: 45px;
+            background: #90EE90;
+            border-radius: 75px;
+        }
+
+        .lettuce::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            width: 180px;
+            height: 38px;
+            background: #98FB98;
+            border-radius: 75px;
+        }
+
+        .lettuce::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 30px;
+            width: 150px;
+            height: 30px;
+            background: #90EE90;
+            border-radius: 75px;
+        }
+
+        .tomato {
+            position: absolute;
+            top: 75px;
+            left: 45px;
+            width: 38px;
+            height: 38px;
+            background: #FF6347;
+            border-radius: 50%;
+        }
+
+        .tomato-2 {
+            position: absolute;
+            top: 83px;
+            right: 60px;
+            width: 30px;
+            height: 30px;
+            background: #FF6347;
+            border-radius: 50%;
+        }
+
+        .cucumber {
+            position: absolute;
+            top: 90px;
+            left: 105px;
+            width: 45px;
+            height: 23px;
+            background: #32CD32;
+            border-radius: 23px;
+        }
+
+        .carrot {
+            position: absolute;
+            top: 105px;
+            right: 45px;
+            width: 30px;
+            height: 38px;
+            background: #FF8C00;
+            border-radius: 15px;
+        }
+
+        /* Cheeseburger */
+        .burger {
+            background: linear-gradient(to bottom, #8B4513 0%, #A0522D 100%);
+            border: 3px solid #654321;
+        }
+
+        .burger-bun-top {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 210px;
+            height: 45px;
+            background: #F4A460;
+            border-radius: 105px 105px 0 0;
+            border: 3px solid #D2B48C;
+        }
+
+        .burger-bun-bottom {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 210px;
+            height: 38px;
+            background: #F4A460;
+            border-radius: 0 0 105px 105px;
+            border: 3px solid #D2B48C;
+        }
+
+        .burger-patty {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 30px;
+            background: #8B4513;
+            border-radius: 15px;
+            border: 2px solid #654321;
+        }
+
+        .cheese {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 165px;
+            height: 23px;
+            background: #FFD700;
+            border-radius: 12px;
+        }
+
+        .lettuce-burger {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 18px;
+            background: #90EE90;
+            border-radius: 9px;
+        }
+
+        .tomato-burger {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 135px;
+            height: 15px;
+            background: #FF6347;
+            border-radius: 8px;
+        }
+
+        /* Fries */
+        .fries-container {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 90px;
+            height: 120px;
+        }
+
+        .fry {
+            position: absolute;
+            width: 6px;
+            height: 45px;
+            background: #FFD700;
+            border-radius: 3px;
+        }
+
+        .fry-1 { top: 0; left: 8px; }
+        .fry-2 { top: 8px; left: 15px; }
+        .fry-3 { top: 15px; left: 23px; }
+        .fry-4 { top: 23px; left: 30px; }
+        .fry-5 { top: 30px; left: 38px; }
+        .fry-6 { top: 38px; left: 45px; }
+        .fry-7 { top: 45px; left: 53px; }
+        .fry-8 { top: 53px; left: 60px; }
+        .fry-9 { top: 60px; left: 68px; }
+        .fry-10 { top: 68px; left: 75px; }
+
+        .fries-box {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 90px;
+            height: 60px;
+            background: #FF6347;
+            border: 2px solid #DC143C;
+            border-radius: 5px;
+        }
+
+        /* Food Links */
+        .food-link {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid white;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .food-link:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: translateX(-50%) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+   </style>
+
+       <body>
+        <!-- Background Food Elements -->
+        <div class="background-food food-1 pizza-slice"></div>
+        <div class="background-food food-2 apple"></div>
+        <div class="background-food food-3 banana"></div>
+        <div class="background-food food-4 orange"></div>
+        <div class="background-food food-5 grapes"></div>
+        <div class="background-food food-6 strawberry"></div>
+        <div class="background-food food-7 carrot-bg"></div>
+        <div class="background-food food-8 broccoli"></div>
+        <div class="background-food food-9 corn"></div>
+        <div class="background-food food-10 pizza-slice"></div>
+        <div class="background-food food-11 apple"></div>
+        <div class="background-food food-12 banana"></div>
+        <div class="background-food food-13 orange"></div>
+        <div class="background-food food-14 grapes"></div>
+        <div class="background-food food-15 strawberry"></div>
+
+     <h1> Dinner Time!</h1>
+   <p>You are at a restaurant with your friends. You go out together every few weeks to catch up on what you all have been doing with your busy lives. You look at the wide variety of options on the menu and you feel indesicive. But your friends signal to the waiter that they are ready to order! You tell them to go first in a panic. One friend wants a quinoa salad with baked salmon. The other wants a mac and cheese with a side of fries. You are really hungry but you don't know which one to pick. You want to let go and get something really tasty after your long day of work, like that mac and cheese your friend ordered. But you notice your other friend ordered something really healthy, you wonder if you should be like them instead of ordering something fatty. Two options stick out to you, the garden salad and the cheeseburger with fries. The waiter is now asking you for your order! Quickly!</p>
+   <h2>Which one will you choose?</h2>   
+   <div class="food-container">
+       <!-- Garden Salad -->
+       <div class="food-item salad">
+           <div class="salad-bowl"></div>
+           <div class="lettuce"></div>
+           <div class="tomato"></div>
+           <div class="tomato-2"></div>
+                       <div class="cucumber"></div>
+            <div class="carrot"></div>
+            <a href="Page2Food.html" class="food-link">"Garden Salad, hold the croutons."</a>
+        </div>
+        
+        <!-- Cheeseburger with Fries -->
+        <div class="food-item burger">
+            <div class="burger-bun-top"></div>
+            <div class="burger-bun-bottom"></div>
+            <div class="burger-patty"></div>
+            <div class="cheese"></div>
+            <div class="lettuce-burger"></div>
+            <div class="tomato-burger"></div>
+            
+            <!-- Fries -->
+            <div class="fries-container">
+                <div class="fry fry-1"></div>
+                <div class="fry fry-2"></div>
+                <div class="fry fry-3"></div>
+                <div class="fry fry-4"></div>
+                <div class="fry fry-5"></div>
+                <div class="fry fry-6"></div>
+                <div class="fry fry-7"></div>
+                <div class="fry fry-8"></div>
+                <div class="fry fry-9"></div>
+                <div class="fry fry-10"></div>
+                <div class="fries-box"></div>
+            </div>
+            <a href="Page3Food.html" class="food-link">"A cheeseburger with garlic fries and extra cheese."</a>
+        </div>
+   </div>
+   
+  
+   
+  
+
+   <p>
+   <a href="Page4food.html">If you completed ALL pages, click this link</a>
+   </p>
+    </head>
+    </body>
+    </html>
